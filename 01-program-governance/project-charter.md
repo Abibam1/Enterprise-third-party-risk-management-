@@ -1,6 +1,5 @@
 # Enterprise Third-Party Risk Management Program
 ## Project Charter
-
 ---
 
 ## 1. Document Control
