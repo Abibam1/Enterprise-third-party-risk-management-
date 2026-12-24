@@ -167,13 +167,24 @@ These metrics represent proposed program targets, not achieved business outcomes
 
 ## 11. Project Roadmap
 
-- [ ] Phase 1: Program Initiation and Governance
+- [x] Phase 1: Program Initiation and Governance
 - [ ] Phase 2: Policies, Standards and Procedures
 - [ ] Phase 3: Risk Methodology and Vendor Classification
 - [ ] Phase 4: Due Diligence and Risk Treatment
 - [ ] Phase 5: Third-Party Lifecycle Management
 - [ ] Phase 6: GRC Engineering and Automation
 - [ ] Phase 7: Executive Reporting and Program Evaluation
+
+### Completed Governance Deliverables
+
+- [Project Charter](01-program-governance/project-charter.md)
+- [Business Requirements Document](01-program-governance/business-requirements.md)
+- [Stakeholder Register](01-program-governance/stakeholder-register.md)
+- [Governance Operating Model](01-program-governance/governance-operating-model.md)
+- [Program Implementation Roadmap](01-program-governance/program-implementation-roadmap.md)
+
+**Current Phase:** Phase 2 - Policies, Standards and Procedures
+
 
 ## 12. About the Author
 
