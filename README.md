@@ -11,6 +11,59 @@
 **Published Governance Deliverables:** 12  
 
 ---
+## Engineering Implementation and Validation
+
+![Risk Scoring Tests](https://github.com/Abibam1/Enterprise-third-party-risk-management-/actions/workflows/risk-scoring-tests.yml/badge.svg)
+
+The enterprise TPRM project includes a functional, configuration-driven Python risk scoring prototype supported by automated testing and continuous integration.
+
+### Verified Engineering Results
+
+| Metric | Result |
+|---|---|
+| Automated Tests Executed | 51 |
+| Tests Passed | 51 |
+| Tests Failed | 0 |
+| Test Pass Rate | 100% |
+| Test Execution Time | 1.80 seconds |
+| Python Version | 3.12 |
+| CI Platform | GitHub Actions |
+| Validation Date | December 28, 2026 |
+| Validated Commit | b96e580 |
+
+### Implemented Technical Capabilities
+
+- Configuration-driven risk scoring.
+- YAML configuration validation.
+- Structured CSV data validation.
+- Weighted inherent risk calculations.
+- Business criticality scoring.
+- Vendor governance tier determination.
+- Evidence-adjusted control effectiveness.
+- Quantitative residual risk calculations.
+- Material domain risk floors.
+- Conservative mandatory control gate evaluation.
+- Automated regression testing.
+- Continuous integration through GitHub Actions.
+
+### Technical Resources
+
+- [Python Risk Scoring Engine](03-risk-methodology-and-classification/risk_scoring.py)
+- [Risk Scoring Configuration](03-risk-methodology-and-classification/risk-scoring-config.yaml)
+- [Automated Test Suite](03-risk-methodology-and-classification/test_risk_scoring.py)
+- [Python Dependencies](03-risk-methodology-and-classification/requirements.txt)
+- [GitHub Actions Workflow](.github/workflows/risk-scoring-tests.yml)
+- [Automated Execution History](https://github.com/Abibam1/Enterprise-third-party-risk-management-/actions)
+
+### Implementation Limitations
+
+The initial Python scoring prototype has successfully passed its 51 automated tests.
+
+Full end-to-end vendor assessments, evidence verification, delegated authorization workflows, persistent database integration, and executive dashboards remain under development.
+
+The test results demonstrate successful validation of the implemented test scenarios, not production readiness or regulatory certification.
+
+---
 
 ## 1. Executive Summary
 
