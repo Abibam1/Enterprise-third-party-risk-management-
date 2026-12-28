@@ -1,0 +1,6 @@
+# Nexora Financial Group
+# Enterprise Third-Party Risk Management
+# Python prototype dependencies
+
+PyYAML>=6.0.2,<7.0
+pytest>=8.3,<10.0
