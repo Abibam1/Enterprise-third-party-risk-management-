@@ -17,7 +17,7 @@ permissions:
 jobs:
   risk-scoring-validation:
 
-    name: Python Risk Scoring Validation
+    name: Python Risk Scoring and Pilot Validation
 
     runs-on: ubuntu-latest
 
@@ -48,7 +48,20 @@ jobs:
         run: |
           python -m py_compile risk_scoring.py
           python -m py_compile test_risk_scoring.py
+          python -m py_compile run_pilot_assessment.py
 
       - name: Execute automated risk scoring tests
         run: |
           python -m pytest test_risk_scoring.py -v --tb=short
+
+      - name: Execute integrated vendor assessment pilot
+        run: |
+          python run_pilot_assessment.py
+
+      - name: Upload enterprise pilot assessment results
+        uses: actions/upload-artifact@v4
+        with:
+          name: enterprise-tprm-pilot-results
+          path: 03-risk-methodology-and-classification/pilot-results/
+          if-no-files-found: error
+          retention-days: 30
