@@ -1,0 +1,1266 @@
+# ============================================================
+# NEXORA FINANCIAL GROUP
+# Enterprise Third-Party Risk Management (TPRM)
+# Centralized Risk Scoring and Governance Configuration
+#
+# Author: Motunrayo Bamiro, CISA
+# Classification: Public - Simulated Portfolio
+# ============================================================
+
+metadata:
+  configuration_id: "NFG-TPRM-CONFIG-001"
+  configuration_version: "1.0.0"
+  methodology_version: "1.0"
+  schema_version: "1.0"
+  organization: "Nexora Financial Group"
+  author: "Motunrayo Bamiro, CISA"
+  status: "proposed"
+  environment: "portfolio_prototype"
+  classification: "public_simulated"
+  production_approved: false
+  review_frequency: "annually"
+  approval_authority: "executive_risk_management_committee"
+
+# ============================================================
+# 1. GOVERNING DOCUMENTS
+# ============================================================
+
+governing_documents:
+  policy: "../02-policies-and-procedures/tprm-policy.md"
+  operating_standard: "../02-policies-and-procedures/tprm-operating-standard.md"
+  operating_procedures: "../02-policies-and-procedures/tprm-operating-procedures.md"
+  delegation_of_authority: "../02-policies-and-procedures/delegation-of-authority.md"
+  risk_acceptance_standard: "../02-policies-and-procedures/risk-acceptance-standard.md"
+  exception_management: "../02-policies-and-procedures/exception-management-procedure.md"
+  risk_methodology: "risk-assessment-methodology.md"
+  criticality_model: "vendor-criticality-model.md"
+  data_dictionary: "vendor-inventory-data-dictionary.md"
+
+# ============================================================
+# 2. GENERAL RISK SCORING SCALE
+# References: RAM-017, RAM-020, RAM-022
+# ============================================================
+
+risk_scale:
+  minimum_response: 1
+  maximum_response: 5
+  minimum_normalized_score: 0
+  maximum_normalized_score: 100
+
+  response_scores:
+    minimal: 1
+    low: 2
+    moderate: 3
+    high: 4
+    severe: 5
+
+  normalization_method: "linear_min_max"
+
+  precision:
+    display_decimal_places: 2
+    classify_using_unrounded_score: true
+
+risk_thresholds:
+  low: 0
+  medium: 35
+  high: 60
+  critical: 80
+
+risk_rating_order:
+  low: 1
+  medium: 2
+  high: 3
+  critical: 4
+
+risk_display_labels:
+  low: "Low"
+  medium: "Medium"
+  high: "High"
+  critical: "Critical"
+
+# ============================================================
+# 3. INHERENT RISK DOMAIN WEIGHTS
+# References: RAM-016, RAM-019, RAM-021
+# ============================================================
+
+domain_weights:
+  cybersecurity: 20
+  data_privacy: 15
+  operational: 10
+  regulatory_compliance: 10
+  information_technology: 10
+  business_continuity: 10
+  financial: 5
+  contractual: 5
+  fourth_party: 5
+  concentration: 4
+  artificial_intelligence: 3
+  reputational: 3
+
+domain_catalog:
+  RD-001:
+    key: "cybersecurity"
+    name: "Cybersecurity Risk"
+
+  RD-002:
+    key: "data_privacy"
+    name: "Data Privacy Risk"
+
+  RD-003:
+    key: "operational"
+    name: "Operational Risk"
+
+  RD-004:
+    key: "regulatory_compliance"
+    name: "Regulatory and Compliance Risk"
+
+  RD-005:
+    key: "information_technology"
+    name: "Information Technology Risk"
+
+  RD-006:
+    key: "business_continuity"
+    name: "Business Continuity and Resilience Risk"
+
+  RD-007:
+    key: "financial"
+    name: "Financial Risk"
+
+  RD-008:
+    key: "contractual"
+    name: "Contractual Risk"
+
+  RD-009:
+    key: "fourth_party"
+    name: "Fourth-Party Risk"
+
+  RD-010:
+    key: "concentration"
+    name: "Concentration Risk"
+
+  RD-011:
+    key: "artificial_intelligence"
+    name: "Artificial Intelligence Risk"
+
+  RD-012:
+    key: "reputational"
+    name: "Reputational Risk"
+
+inherent_risk:
+  calculation_method: "weighted_normalized_average"
+  expected_domain_count: 12
+  required_total_domain_weight: 100
+
+  questionnaire:
+    source_file: "inherent-risk-questionnaire.csv"
+    expected_question_count: 60
+    expected_questions_per_domain: 5
+    required_question_weight_per_domain: 100
+    question_weight_source: "questionnaire_csv"
+    response_mapping_method: "response_column_number"
+    response_column_prefix: "response_"
+    minimum_response_score: 1
+    maximum_response_score: 5
+    escalation_threshold_source: "questionnaire_csv"
+
+  applicability:
+    allow_approved_not_applicable: true
+    require_non_applicability_rationale: true
+    require_non_applicability_review: true
+    renormalize_applicable_weights: true
+    exclude_unknown_responses: false
+    default_missing_response_to_minimum: false
+    require_positive_applicable_weight: true
+
+  completeness:
+    require_all_mandatory_responses: true
+    block_finalization_for_material_unknowns: true
+    allow_preliminary_results: true
+    label_incomplete_results: true
+
+  response_statuses:
+    - answered
+    - not_applicable
+    - unknown
+    - not_assessed
+    - pending_evidence
+
+# ============================================================
+# 4. BUSINESS CRITICALITY MODEL
+# References: RAM-024, RAM-025, VCM-013 to VCM-017
+# ============================================================
+
+criticality_model:
+  calculation_method: "weighted_normalized_average"
+  require_all_factors: true
+  required_total_weight: 100
+
+  factor_weights:
+    business_interruption: 30
+    critical_service_dependency: 25
+    customer_financial_impact: 15
+    vendor_substitutability: 15
+    recovery_time_sensitivity: 10
+    dependency_concentration: 5
+
+  factor_catalog:
+    CF-001: "business_interruption"
+    CF-002: "critical_service_dependency"
+    CF-003: "customer_financial_impact"
+    CF-004: "vendor_substitutability"
+    CF-005: "recovery_time_sensitivity"
+    CF-006: "dependency_concentration"
+
+  response_scale:
+    minimum: 1
+    maximum: 5
+    require_integer_scores: true
+
+  recovery_time_scoring:
+    minimum_valid_hours: 0
+
+    bands:
+      - score: 5
+        maximum_hours: 4
+
+      - score: 4
+        minimum_hours_exclusive: 4
+        maximum_hours: 24
+
+      - score: 3
+        minimum_hours_exclusive: 24
+        maximum_hours: 72
+
+      - score: 2
+        minimum_hours_exclusive: 72
+        maximum_hours: 168
+
+      - score: 1
+        minimum_hours_exclusive: 168
+
+  rating_thresholds_source: "risk_thresholds"
+
+  mandatory_criticality:
+    criteria:
+      MCC-001:
+        description: "Direct critical business service dependency exceeding approved impact tolerance"
+        resulting_rating: "critical"
+
+      MCC-002:
+        description: "Material dependency without a viable substitute within the required recovery period"
+        resulting_rating: "critical"
+
+      MCC-003:
+        description: "Explicit critical designation required by applicable regulatory or enterprise governance determination"
+        resulting_rating: "critical"
+
+    allowed_outcomes:
+      - applies
+      - does_not_apply
+      - unknown
+
+    require_all_criteria_evaluated: true
+    any_applies_rating: "critical"
+    unknown_prevents_finalization: true
+    require_supporting_rationale: true
+    require_authorized_review: true
+    preserve_calculated_rating: true
+    inventory_dependency_flag_is_screening_only: true
+
+# ============================================================
+# 5. VENDOR GOVERNANCE CLASSIFICATION
+# References: RAM-026, VCM-018, VCM-019, DOA-020
+# ============================================================
+
+vendor_classification:
+  classification_method: "highest_rating"
+
+  classification_inputs:
+    - inherent_risk_rating
+    - governed_criticality_rating
+
+  rating_order_source: "risk_rating_order"
+  prohibit_automatic_residual_risk_downgrade: true
+  preserve_original_classification: true
+
+  vendor_summary:
+    method: "highest_in_scope_service_tier"
+    overwrite_service_classifications: false
+
+  overrides:
+    allow_authorized_upward_override: true
+    allow_controlled_downward_adjustment: true
+    require_documented_rationale: true
+    require_supporting_evidence: true
+    require_independent_review: true
+    require_authorized_decision: true
+    prohibit_override_below_mandatory_criticality: true
+
+    removal_of_critical_designation:
+      require_erm_concurrence: true
+      require_business_owner_review: true
+      require_business_continuity_review: true
+      require_information_security_review: true
+
+# ============================================================
+# 6. CONTROL EFFECTIVENESS
+# References: RAM-028, RAM-030
+# ============================================================
+
+control_effectiveness:
+  calculation_method: "weighted_dimension_average"
+
+  minimum_factor: 0.0
+  maximum_factor: 1.0
+
+  dimension_weights:
+    design: 0.25
+    implementation: 0.35
+    operating_effectiveness: 0.40
+
+  rating_factors:
+    ineffective: 0.00
+    weak: 0.25
+    partially_effective: 0.50
+    largely_effective: 0.75
+    effective: 1.00
+
+  allowed_control_statuses:
+    - implemented
+    - partially_implemented
+    - not_implemented
+    - unverified
+    - not_assessed
+    - not_applicable
+
+  status_rules:
+    not_implemented:
+      effectiveness_credit: 0.0
+
+    unverified:
+      effectiveness_credit: 0.0
+
+    not_assessed:
+      preliminary_effectiveness_credit: 0.0
+      material_control_blocks_finalization: true
+
+    not_applicable:
+      exclude_from_calculation: true
+      require_justification: true
+      require_authorized_review: true
+
+  domain_aggregation:
+    method: "weighted_adjusted_effectiveness_average"
+    require_positive_applicable_weight: true
+    require_control_to_domain_mapping: true
+    require_documented_control_weights: true
+    allow_verified_compensating_controls: true
+    prevent_duplicate_control_credit: true
+
+  safeguards:
+    prohibit_unsupported_control_credit: true
+    prohibit_unimplemented_control_credit: true
+    prohibit_future_control_credit: true
+    exception_is_not_control_implementation: true
+
+# ============================================================
+# 7. EVIDENCE CONFIDENCE
+# Reference: RAM-029
+# ============================================================
+
+evidence_confidence:
+  adjustment_method: "multiply_raw_effectiveness"
+
+  factors:
+    none: 0.00
+    low: 0.25
+    moderate: 0.50
+    high: 0.75
+    strong: 1.00
+
+  evaluation_criteria:
+    - relevance
+    - reliability
+    - completeness
+    - recency
+    - independence
+    - service_scope
+    - identified_exceptions
+    - supporting_validation
+
+  require_documented_confidence_rating: true
+  preserve_assessment_uncertainty: true
+  unsupported_evidence_factor: 0.0
+
+# ============================================================
+# 8. RESIDUAL RISK CALCULATION
+# References: RAM-031, RAM-032, RAM-033
+# ============================================================
+
+residual_risk:
+  calculation_method: "domain_level_mitigation"
+
+  maximum_mitigation_factor: 0.80
+
+  use_inherent_domain_weights: true
+  preserve_applicable_domain_population: true
+  rating_thresholds_source: "risk_thresholds"
+
+  material_domain_risk_floors:
+    enabled: true
+    severe_domain_threshold: 80
+
+    single_severe_domain:
+      minimum_governed_rating: "high"
+
+    multiple_severe_domains:
+      minimum_domain_count: 2
+      minimum_governed_rating: "critical"
+
+  governed_rating:
+    method: "highest_applicable_rating"
+
+    inputs:
+      - calculated_residual_rating
+      - material_domain_risk_floor
+      - applicable_mandatory_residual_override
+      - authorized_upward_override
+
+  safeguards:
+    preserve_original_numeric_score: true
+    preserve_calculated_rating: true
+    risk_acceptance_reduces_score: false
+    policy_exception_reduces_score: false
+    remediation_requires_verified_control_change: true
+    prohibit_residual_score_above_inherent_score: true
+    evaluate_mandatory_gates_separately: true
+
+# ============================================================
+# 9. MANDATORY CONTROL GATES
+# References: STD-016, DOA-021, RAM-034, EMP-026
+# ============================================================
+
+mandatory_control_gates:
+  evaluate_independently_of_risk_score: true
+  expected_gate_count: 12
+  default_unresolved_gate_blocks_activation: true
+
+  allowed_statuses:
+    - satisfied
+    - failed
+    - pending
+    - not_applicable
+    - permitted_exception_authorized
+
+  blocking_statuses:
+    - failed
+    - pending
+
+  gates:
+    MCG-001:
+      description: "Missing accountable business owner"
+      exception_mode: "prohibited"
+      blocks_activation: true
+
+    MCG-002:
+      description: "Missing required risk assessment"
+      exception_mode: "conditional"
+      minimum_risk_evaluation_required: true
+      blocks_activation: true
+
+    MCG-003:
+      description: "Unauthorized access to sensitive information"
+      exception_mode: "prohibited"
+      blocks_activation: true
+
+    MCG-004:
+      description: "Missing required privileged access MFA"
+      control_id: "CTRL-004"
+      exception_mode: "conditional"
+      required_specialist_review:
+        - information_security
+      blocks_activation: true
+
+    MCG-005:
+      description: "Inadequate protection of restricted information"
+      exception_mode: "conditional"
+      blocks_activation: true
+
+    MCG-006:
+      description: "Missing applicable incident notification obligations"
+      exception_mode: "conditional"
+      required_specialist_review:
+        - legal
+      blocks_activation: true
+
+    MCG-007:
+      description: "Unresolved material regulatory noncompliance"
+      exception_mode: "legal_and_compliance_determination"
+      required_specialist_review:
+        - legal
+        - regulatory_compliance
+      prohibit_nonwaivable_override: true
+      blocks_activation: true
+
+    MCG-008:
+      description: "Unresolved critical security findings"
+      exception_mode: "conditional"
+      require_enhanced_escalation: true
+      blocks_activation: true
+
+    MCG-009:
+      description: "Missing required critical-service resilience capabilities"
+      exception_mode: "conditional"
+      required_specialist_review:
+        - business_continuity_management
+      blocks_activation: true
+
+    MCG-010:
+      description: "Missing authorized risk treatment decision"
+      exception_mode: "prohibited"
+      blocks_activation: true
+
+    MCG-011:
+      description: "Unauthorized policy exception"
+      exception_mode: "prohibited"
+      blocks_activation: true
+
+    MCG-012:
+      description: "Incomplete required contractual approval"
+      exception_mode: "prohibited"
+      blocks_activation: true
+
+  exception_validation:
+    require_explicit_exception_eligibility: true
+    require_valid_authorized_decision: true
+    require_matching_vendor_and_service_scope: true
+    require_matching_requirement_scope: true
+    require_conditions_precedent: true
+    require_valid_effective_period: true
+    require_linked_risk_acceptance_when_applicable: true
+    preserve_original_control_failure: true
+    prohibit_nonwaivable_override: true
+
+# ============================================================
+# 10. RISK TREATMENT
+# References: POL-008, RAS-001, RAM-036
+# ============================================================
+
+risk_treatment:
+  permitted_options:
+    - mitigate
+    - avoid
+    - transfer
+    - accept
+
+  recommendations:
+    low: "standard_treatment"
+
+    medium: "documented_mitigation_or_authorized_acceptance"
+
+    high: "prioritized_remediation_and_executive_review"
+
+    critical: "immediate_escalation_and_enhanced_treatment"
+
+  recommendations_are_not_approvals: true
+  require_authorized_human_decision: true
+  allow_automatic_risk_acceptance: false
+
+# ============================================================
+# 11. RISK ACCEPTANCE AUTHORITY
+# References: DOA-016, RAS-025, RAS-026, RAM-037
+# ============================================================
+
+risk_acceptance:
+  maximum_duration_unit: "calendar_days"
+
+  authority_matrix:
+    low:
+      authorized_role: "delegated_business_risk_owner"
+      maximum_calendar_days: 365
+
+      required_reviews:
+        - documented_assessment
+
+    medium:
+      authorized_role: "authorized_business_risk_approver"
+      maximum_calendar_days: 180
+
+      required_reviews:
+        - tprm_review
+
+    high:
+      authorized_role: "designated_executive_risk_approver"
+      maximum_calendar_days: 90
+
+      required_reviews:
+        - enterprise_risk_management
+        - information_security
+
+    critical:
+      authorized_role: "executive_risk_management_committee"
+      maximum_calendar_days: 30
+
+      required_reviews:
+        - enterprise_risk_management
+        - ciso_review
+        - applicable_specialist_review
+        - committee_quorum_validation
+
+  eligibility:
+    require_accountable_risk_owner: true
+    require_documented_residual_risk: true
+    require_business_justification: true
+    require_treatment_alternatives: true
+    require_monitoring_plan: true
+    require_valid_delegated_authority: true
+    require_applicable_independent_reviews: true
+    prohibit_nonwaivable_requirement_override: true
+    prohibit_automatic_approval: true
+    prohibit_material_self_approval: true
+
+  effective_period:
+    effective_date_inclusive: true
+    expiration_date_exclusive: true
+    require_positive_duration: true
+    prohibit_backdated_authorization: true
+
+  monitoring:
+    critical:
+      unit: "weeks"
+      interval: 1
+
+    high:
+      unit: "months"
+      interval: 1
+
+    medium:
+      unit: "months"
+      interval: 3
+
+    low:
+      unit: "months"
+      interval: 6
+
+    require_review_before_expiration: true
+
+  expiration_notifications_days:
+    - 30
+    - 15
+    - 7
+    - 0
+
+  renewal:
+    allow_automatic_renewal: false
+    require_new_record: true
+    require_predecessor_reference: true
+    require_updated_risk_evaluation: true
+    require_updated_business_justification: true
+    enhanced_erm_review_at_renewal: 2
+    executive_review_at_renewal: 3
+    pending_renewal_extends_authorization: false
+
+# ============================================================
+# 12. AUTHORIZATION AND COMMITTEE GOVERNANCE
+# References: DOA-031, DOA-032, DOA-033
+# ============================================================
+
+authorization:
+  deny_by_default: true
+  require_authenticated_identity: true
+  require_valid_role_assignment: true
+  require_record_scope_validation: true
+  require_valid_delegated_authority: true
+  enforce_segregation_of_duties: true
+  allow_automatic_permission_inheritance: false
+  require_material_decision_logging: true
+
+  role_catalog:
+    - tprm_analyst
+    - tprm_program_lead
+    - delegated_business_risk_owner
+    - authorized_business_risk_approver
+    - designated_executive_risk_approver
+    - executive_risk_management_committee
+    - board_risk_committee
+    - enterprise_risk_management
+    - information_security
+    - legal
+    - regulatory_compliance
+    - privacy
+    - business_continuity_management
+    - procurement
+    - grc_engineering
+    - internal_audit
+
+  committee_rules:
+    minimum_eligible_voting_members: 3
+    require_cro_or_authorized_alternate: true
+    require_ciso_or_authorized_alternate_for_material_cyber_risk: true
+    require_majority_of_votes_cast: true
+    allow_tied_vote_approval: false
+    require_conflict_recusal: true
+
+  delegation_controls:
+    require_documented_delegation: true
+    require_effective_date: true
+    require_expiration_date: true
+    allow_authority_expansion: false
+    allow_unauthorized_subdelegation: false
+    allow_expired_delegation: false
+
+  segregation_of_duties:
+    prohibit_required_reviewer_self_review: true
+    prohibit_material_risk_requester_self_approval: true
+    prohibit_privileged_access_requester_self_approval: true
+    prohibit_sole_remediation_implementer_validation: true
+    prohibit_admin_bypass_of_business_authority: true
+    preserve_internal_audit_independence: true
+
+# ============================================================
+# 13. EXCEPTION MANAGEMENT
+# References: EMP-020, EMP-023, EMP-024, EMP-029
+# ============================================================
+
+exception_management:
+  identifier_prefix: "EXC"
+  identifier_numeric_width: 6
+
+  materiality_order:
+    administrative: 0
+    low: 1
+    medium: 2
+    high: 3
+    critical: 4
+
+  governing_risk_method: "highest_applicable_level"
+
+  authority_matrix_source: "risk_acceptance.authority_matrix"
+
+  administrative_exception:
+    authorized_role: "tprm_program_lead"
+    maximum_calendar_days: 90
+    require_no_material_risk_increase: true
+    require_documented_delegated_authority: true
+
+  control_owner_concurrence:
+    required_for_low_control_exceptions: true
+    required_for_medium_control_exceptions: true
+
+  specialist_requirements:
+    contractual_security:
+      - legal
+
+    privacy:
+      - privacy
+      - legal
+
+    artificial_intelligence:
+      - ai_governance_committee
+
+    operational_resilience:
+      - business_continuity_management
+
+  duration:
+    risk_related_limit_source: "risk_acceptance.authority_matrix"
+    apply_stricter_materiality_limit: true
+    apply_stricter_regulatory_or_contractual_limit: true
+
+  eligibility:
+    require_explicit_requirement_eligibility: true
+    require_accountable_owner: true
+    require_business_justification: true
+    require_risk_evaluation: true
+    require_applicable_specialist_review: true
+    prohibit_nonwaivable_override: true
+
+  effectiveness:
+    require_valid_approval: true
+    require_conditions_precedent: true
+    require_valid_effective_period: true
+    require_valid_linked_risk_acceptance_when_applicable: true
+    require_authorized_scope_match: true
+    prohibit_revoked_authorization: true
+    prohibit_expired_authorization: true
+
+  monitoring:
+    risk_related_source: "risk_acceptance.monitoring"
+
+    administrative:
+      unit: "months"
+      interval: 3
+
+    require_review_before_expiration: true
+
+  expiration_notifications_source: "risk_acceptance.expiration_notifications_days"
+
+  renewal:
+    rules_source: "risk_acceptance.renewal"
+    allow_automatic_renewal: false
+    require_new_exception_record: true
+
+  authorization_state_values:
+    - not_authorized
+    - not_yet_effective
+    - effective
+    - suspended
+    - expired
+    - revoked
+    - superseded
+    - closed
+
+# ============================================================
+# 14. VENDOR TIER OVERSIGHT
+# References: RAM-027, VCM-020
+# ============================================================
+
+vendor_oversight:
+  critical:
+    assessment_depth: "enhanced"
+    monitoring_interval_months: 1
+    reassessment_interval_months: 12
+    secondary_review_coverage_percentage: 100
+
+  high:
+    assessment_depth: "comprehensive"
+    monitoring_interval_months: 3
+    reassessment_interval_months: 12
+    secondary_review_coverage_percentage: 100
+
+  medium:
+    assessment_depth: "standard"
+    monitoring_interval_months: 6
+    reassessment_interval_months: 24
+    secondary_review_coverage_percentage: 20
+
+  low:
+    assessment_depth: "streamlined"
+    monitoring_interval_months: 12
+    reassessment_interval_months: 36
+    secondary_review_coverage_percentage: 10
+
+  general_requirements:
+    event_driven_reassessment_all_tiers: true
+    reassessment_start_reference: "qualifying_assessment_completion_date"
+    apply_stricter_applicable_requirement: true
+    preserve_original_due_date: true
+    calendar_month_end_handling: "last_valid_day"
+
+  reassessment_notifications_days:
+    - 90
+    - 60
+    - 30
+    - 0
+
+  escalate_overdue_reassessment: true
+
+# ============================================================
+# 15. FINDINGS AND REMEDIATION
+# References: STD-019 to STD-022, DOA-023
+# ============================================================
+
+findings:
+  remediation_start_reference: "issued_date"
+  preserve_original_due_date: true
+
+  severity_rules:
+    critical:
+      remediation_target_calendar_days: 15
+      escalation_deadline_hours: 24
+      escalate_immediately: true
+      extension_approval_role: "executive_risk_management_committee"
+
+    high:
+      remediation_target_calendar_days: 30
+      escalation_deadline_business_days: 2
+      extension_approval_role: "designated_executive_risk_approver"
+
+    medium:
+      remediation_target_calendar_days: 90
+      escalation_deadline_business_days: 5
+      extension_approval_role: "authorized_business_risk_approver"
+
+    low:
+      remediation_target_calendar_days: 180
+      escalation_deadline_business_days: 10
+      extension_approval_role: "delegated_business_risk_owner"
+
+  escalation_start_reference: "identified_date_or_timestamp"
+
+  remediation_extension:
+    require_business_justification: true
+    require_updated_remediation_plan: true
+    require_current_residual_risk: true
+    require_authorized_decision: true
+    allow_automatic_extension: false
+    apply_risk_acceptance_limits_when_applicable: true
+    preserve_original_overdue_history: true
+
+  closure:
+    require_supporting_evidence: true
+    require_authorized_validation: true
+    risk_acceptance_equals_remediation: false
+    reported_completion_equals_verified_closure: false
+
+# ============================================================
+# 16. VENDOR ACTIVATION GOVERNANCE
+# References: STD-035, DOA-026, RAS-033
+# ============================================================
+
+vendor_activation:
+  require_accountable_business_owner: true
+  require_applicable_risk_assessment: true
+  require_vendor_classification: true
+  require_applicable_due_diligence: true
+  require_residual_risk_evaluation: true
+  require_authorized_risk_treatment: true
+  require_applicable_contractual_approval: true
+  require_mandatory_gate_validation: true
+  require_applicable_independent_review: true
+  require_valid_exceptions_when_applicable: true
+  require_separate_activation_approval: true
+
+  allow_automatic_vendor_activation: false
+
+  conditional_activation:
+    allow_only_when_explicitly_permitted: true
+    require_documented_restrictions: true
+    require_valid_approval: true
+    require_conditions_precedent: true
+    require_monitoring_requirements: true
+    require_expiration_or_review_date: true
+    prohibit_nonwaivable_requirement_override: true
+
+  expired_authorization:
+    block_new_activation: true
+    require_continued_operation_review: true
+    allow_uncontrolled_automatic_service_shutdown: false
+
+# ============================================================
+# 17. QUALITY ASSURANCE
+# References: STD-037, RAM-038
+# ============================================================
+
+quality_assurance:
+  review_coverage_source: "vendor_oversight"
+
+  mandatory_review_conditions:
+    - material_risk_acceptance
+    - applicable_mandatory_control_failure
+
+  mandatory_review_coverage_percentage: 100
+  require_independent_review_where_applicable: true
+  prohibit_reviewer_self_review: true
+  preserve_review_evidence: true
+  require_resolution_of_material_review_issues: true
+
+# ============================================================
+# 18. INVENTORY AND DATA VALIDATION
+# References: DD-024, DD-025
+# ============================================================
+
+inventory:
+  source_file: "vendor-inventory.csv"
+  row_granularity: "service_relationship"
+  primary_key: "service_id"
+  expected_column_count: 24
+
+  required_columns:
+    - vendor_id
+    - vendor_name
+    - service_id
+    - service_name
+    - service_description
+    - vendor_category
+    - business_unit_id
+    - business_unit_name
+    - business_owner_id
+    - relationship_status
+    - data_classification
+    - data_access
+    - personal_data_access
+    - restricted_data_access
+    - network_access
+    - privileged_access
+    - cloud_hosted
+    - ai_enabled
+    - fourth_party_dependency
+    - critical_service_dependency
+    - contract_required
+    - registration_date
+    - engagement_date
+    - expected_vendor_tier
+
+  nullable_columns:
+    - engagement_date
+
+  boolean_columns:
+    - data_access
+    - personal_data_access
+    - restricted_data_access
+    - network_access
+    - privileged_access
+    - cloud_hosted
+    - ai_enabled
+    - fourth_party_dependency
+    - critical_service_dependency
+    - contract_required
+
+  allowed_csv_boolean_values:
+    - "true"
+    - "false"
+
+  identifier_patterns:
+    vendor_id: "^VND-[0-9]{6}$"
+    service_id: "^SVC-[0-9]{6}$"
+    business_unit_id: "^BU-[0-9]{6}$"
+    business_owner_id: "^USR-[0-9]{6}$"
+    assessment_id: "^ASM-[0-9]{6}$"
+    finding_id: "^FND-[0-9]{6}$"
+    acceptance_id: "^RA-[0-9]{6}$"
+    exception_id: "^EXC-[0-9]{6}$"
+
+  date_format: "%Y-%m-%d"
+  timestamp_timezone: "UTC"
+
+  vendor_categories:
+    - cloud_service
+    - software_saas
+    - payment_processing
+    - financial_services
+    - data_processing
+    - managed_services
+    - technology_infrastructure
+    - artificial_intelligence
+    - professional_services
+    - healthcare_services
+    - facilities_services
+    - telecommunications
+    - other
+
+  relationship_statuses:
+    - draft
+    - proposed
+    - on_hold
+    - approved_for_activation
+    - active
+    - rejected
+    - pending_termination
+    - terminated
+
+  data_classifications:
+    - public
+    - internal
+    - confidential
+    - restricted
+
+  validation_rules:
+    require_unique_service_id: true
+    allow_repeated_vendor_id: true
+    require_consistent_vendor_master: true
+    require_consistent_business_unit_mapping: true
+    require_valid_business_owner_identifier: true
+    require_valid_controlled_values: true
+    require_valid_calendar_dates: true
+    preserve_null_assessment_scores: true
+    reject_or_quarantine_invalid_records: true
+    restricted_data_access_requires_data_access: true
+    personal_data_access_requires_data_access: true
+    active_relationship_requires_engagement_date: true
+    expected_vendor_tier_is_calculation_input: false
+
+# ============================================================
+# 19. SYNTHETIC PILOT DATASET
+# References: RAM-039, DD-024
+# ============================================================
+
+pilot_dataset:
+  synthetic_data_only: true
+
+  expected_service_relationships: 25
+  expected_unique_vendors: 24
+  expected_business_units: 12
+
+  expected_tier_distribution:
+    critical: 5
+    high: 8
+    medium: 7
+    low: 5
+
+  validation:
+    validate_expected_scenario_distribution: true
+    compare_expected_and_calculated_tiers: true
+    report_classification_discrepancies: true
+    force_calculated_tiers_to_match_expected: false
+    fabricate_completed_assessment_results: false
+
+# ============================================================
+# 20. ENTERPRISE PROGRAM PROFILE
+# ============================================================
+
+enterprise_profile:
+  fictional_organization: true
+  employee_count: 5000
+  third_party_relationship_count: 500
+  critical_vendor_count: 45
+  business_unit_count: 12
+  initial_pilot_relationship_count: 25
+
+# ============================================================
+# 21. GENERAL APPLICATION VALIDATION
+# ============================================================
+
+validation:
+  require_configuration_version: true
+  require_methodology_version: true
+  require_schema_version: true
+
+  weights:
+    require_domain_weight_total: 100
+    require_criticality_weight_total: 100
+    require_control_dimension_weight_total: 1.0
+    require_positive_applicable_weight: true
+    prohibit_negative_weights: true
+    numeric_tolerance: 0.000000001
+
+  thresholds:
+    require_strictly_increasing_thresholds: true
+    require_minimum_threshold: 0
+    require_thresholds_within_score_range: true
+
+  numeric_values:
+    reject_non_numeric_values: true
+    reject_boolean_as_numeric_score: true
+    reject_nan: true
+    reject_infinity: true
+    reject_out_of_range_scores: true
+
+  completeness:
+    require_mandatory_responses: true
+    require_documented_non_applicability: true
+    prohibit_silent_missing_value_defaults: true
+
+  calculation:
+    classify_using_unrounded_score: true
+    require_reproducible_results: true
+    preserve_input_values: true
+    preserve_configuration_reference: true
+
+  governance:
+    evaluate_mandatory_gates_separately: true
+    require_authorized_human_decisions: true
+    prohibit_automatic_risk_acceptance: true
+    prohibit_automatic_exception_approval: true
+    prohibit_automatic_vendor_activation: true
+
+# ============================================================
+# 22. CONFIGURATION CHANGE GOVERNANCE
+# References: RAM-040, DOA-030
+# ============================================================
+
+configuration_governance:
+  require_version_control: true
+  require_documented_change_request: true
+  require_business_justification: true
+  require_methodology_owner_review: true
+  require_authorized_governance_approval: true
+  require_technical_change_authorization: true
+  require_regression_testing: true
+  preserve_historical_configuration_versions: true
+  prohibit_unauthorized_threshold_changes: true
+  prohibit_silent_configuration_replacement: true
+
+  material_change_categories:
+    - risk_domain_weights
+    - question_weights
+    - response_scoring
+    - risk_thresholds
+    - criticality_factors
+    - mandatory_criticality_criteria
+    - control_effectiveness_factors
+    - evidence_confidence_factors
+    - maximum_mitigation_factor
+    - mandatory_control_gates
+    - approval_authorities
+    - risk_acceptance_duration_limits
+
+# ============================================================
+# 23. AUDIT AND TRACEABILITY
+# ============================================================
+
+audit:
+  enabled_in_target_design: true
+  timestamp_timezone: "UTC"
+
+  material_event_types:
+    - inventory_creation
+    - inventory_update
+    - assessment_submission
+    - risk_calculation
+    - classification_override
+    - control_gate_evaluation
+    - independent_review
+    - approval_attempt
+    - authorization_failure
+    - authorized_decision
+    - risk_acceptance_expiration
+    - exception_expiration
+    - remediation_extension
+    - configuration_change
+    - record_closure
+
+  require_actor_identifier: true
+  require_record_identifier: true
+  require_event_timestamp: true
+  require_event_outcome: true
+  require_configuration_version: true
+  preserve_material_previous_values: true
+  prohibit_logging_authentication_secrets: true
+
+# ============================================================
+# 24. PROPOSED PROGRAM PERFORMANCE TARGETS
+# ============================================================
+
+performance_targets:
+  critical_vendor_ownership_percentage: 100
+  pre_activation_risk_decision_percentage: 100
+  on_time_reassessment_percentage: 95
+  timely_critical_finding_escalation_percentage: 100
+  valid_material_risk_authorization_percentage: 100
+  active_exception_ownership_percentage: 100
+  required_independent_review_percentage: 100
+  required_release_test_pass_percentage: 100
+
+  unauthorized_material_risk_approvals: 0
+  unauthorized_vendor_activations: 0
+  nonwaivable_requirement_overrides: 0
+
+  targets_are_achieved_results: false
+
+# ============================================================
+# 25. PORTFOLIO SAFEGUARDS
+# ============================================================
+
+portfolio_safeguards:
+  fictional_enterprise: true
+  synthetic_vendor_data_only: true
+  confidential_employer_data_allowed: false
+  production_credentials_allowed: false
+  actual_vendor_reports_allowed: false
+  personal_customer_data_allowed: false
+  actual_corporate_approval_records_allowed: false
+
+  production_ready: false
+  regulatory_compliance_certified: false
+  independently_validated: false
+
+  intended_use:
+    - professional_portfolio
+    - governance_design
+    - risk_model_development
+    - educational_demonstration
+    - controlled_prototype_testing
+
+# ============================================================
+# END OF CONFIGURATION
+# ============================================================
