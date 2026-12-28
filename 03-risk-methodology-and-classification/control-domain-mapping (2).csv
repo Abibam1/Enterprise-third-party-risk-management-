@@ -1,0 +1,54 @@
+domain_id,control_id,control_weight,mapping_status,mapping_rationale,configuration_version
+RD-001,CTRL-002,8,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-003,12,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-004,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-005,7,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-006,7,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-007,12,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-008,8,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-009,8,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-011,7,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-012,8,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-018,5,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-001,CTRL-020,3,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-002,CTRL-002,10,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-002,CTRL-005,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-002,CTRL-006,20,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-002,CTRL-016,35,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-002,CTRL-023,20,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-003,CTRL-001,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-003,CTRL-009,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-003,CTRL-013,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-003,CTRL-014,25,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-003,CTRL-019,10,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-003,CTRL-021,20,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-004,CTRL-001,25,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-004,CTRL-010,25,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-004,CTRL-016,25,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-004,CTRL-022,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-004,CTRL-024,10,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-005,CTRL-007,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-005,CTRL-008,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-005,CTRL-013,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-005,CTRL-017,20,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-005,CTRL-018,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-005,CTRL-021,20,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-006,CTRL-013,25,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-006,CTRL-014,35,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-006,CTRL-015,40,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-007,CTRL-025,40,proposed,Assess ability to sustain contracted services and identify material financial weakness.,1.0.0
+RD-007,CTRL-026,35,proposed,Evaluate controls relevant to financial reporting and customer obligations.,1.0.0
+RD-007,CTRL-027,25,proposed,Identify and escalate financial distress that threatens service continuity.,1.0.0
+RD-008,CTRL-010,40,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-008,CTRL-022,30,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-008,CTRL-023,30,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-009,CTRL-022,100,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-010,CTRL-028,40,proposed,Identify shared providers and material service or fourth-party dependencies.,1.0.0
+RD-010,CTRL-029,35,proposed,Assess viable alternatives and transition feasibility within business tolerances.,1.0.0
+RD-010,CTRL-030,25,proposed,Monitor aggregated dependencies against approved concentration tolerances and escalate breaches.,1.0.0
+RD-011,CTRL-024,100,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-012,CTRL-001,20,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-012,CTRL-009,30,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-012,CTRL-010,25,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-012,CTRL-019,15,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
+RD-012,CTRL-020,10,proposed,Evaluate relevant control objective within this domain and service scope,1.0.0
