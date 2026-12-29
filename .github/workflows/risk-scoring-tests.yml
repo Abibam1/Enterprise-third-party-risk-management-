@@ -59,7 +59,7 @@ jobs:
           python run_pilot_assessment.py
 
       - name: Upload enterprise pilot assessment results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: enterprise-tprm-pilot-results
           path: 03-risk-methodology-and-classification/pilot-results/
