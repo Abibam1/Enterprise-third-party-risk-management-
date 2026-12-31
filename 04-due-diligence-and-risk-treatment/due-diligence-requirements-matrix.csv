@@ -1,0 +1,85 @@
+requirement_id,category,requirement,critical,high,medium,low,trigger_code,evidence_required,review_owner,framework_reference
+DDR-001,Governance,Vendor identification,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Vendor registration information,TPRM Operations,DDF-011
+DDR-002,Governance,Business justification,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Business justification record,Business Owner,DDF-011
+DDR-003,Governance,Accountable business owner,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Ownership confirmation,Business Owner,DDF-011
+DDR-004,Governance,Service scope documentation,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Service description,TPRM Operations,DDF-012
+DDR-005,Risk Assessment,Inherent risk assessment,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Completed inherent risk questionnaire,TPRM Operations,DDF-012
+DDR-006,Risk Assessment,Business criticality assessment,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Completed criticality assessment,Enterprise Risk Management,DDF-012
+DDR-007,Risk Assessment,Governance tier determination,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Classification record,TPRM Operations,DDF-012
+DDR-008,Questionnaire,Vendor security questionnaire,ENHANCED,COMPREHENSIVE,STANDARD,BASIC,ALL,Completed security questionnaire,TPRM Operations,DDF-013
+DDR-009,Independent Assurance,Independent assurance assessment,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,MATERIAL_SERVICE_RISK,Relevant independent assurance report,Information Security,DDF-015
+DDR-010,Independent Assurance,SOC 1 report review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,ICFR_IMPACT,SOC 1 report,TPRM Operations,DDF-015
+DDR-011,Independent Assurance,SOC 2 report review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,SOC2_RELEVANT,SOC 2 report,Information Security,DDF-015
+DDR-012,Independent Assurance,Certification scope review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,CERTIFICATION_RELIANCE,Certificate and scope documentation,Information Security,DDF-015
+DDR-013,Independent Assurance,Assurance reporting gap review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,ASSURANCE_PERIOD_GAP,Bridge letter and supplemental evidence,TPRM Operations,DDF-015
+DDR-014,Security Governance,Information security policy review,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,TECHNOLOGY_OR_DATA,Information security policy,Information Security,DDF-016
+DDR-015,Security Governance,Security risk management review,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,MATERIAL_SERVICE_RISK,Security risk management documentation,Information Security,DDF-016
+DDR-016,Security Governance,Security awareness assessment,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,PERSONNEL_SECURITY_EXPOSURE,Training program evidence,Information Security,DDF-016
+DDR-017,Identity and Access,Access management assessment,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,SYSTEM_ACCESS,Access management documentation,Information Security,DDF-016
+DDR-018,Identity and Access,Privileged access management,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,PRIVILEGED_ACCESS,Privileged access inventory,Information Security,DDF-016
+DDR-019,Identity and Access,Required privileged access MFA,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,PRIVILEGED_MFA_REQUIRED,MFA configuration evidence,Information Security,DDF-006
+DDR-020,Identity and Access,Periodic access reviews,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,SYSTEM_ACCESS,Access review evidence,Information Security,DDF-016
+DDR-021,Identity and Access,Access termination controls,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,SYSTEM_ACCESS,Access termination evidence,Information Security,DDF-016
+DDR-022,Data Protection,Data classification assessment,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Data classification record,Business Owner,DDF-012
+DDR-023,Data Protection,Encryption at rest,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,SENSITIVE_DATA_STORAGE,Encryption configuration evidence,Information Security,DDF-016
+DDR-024,Data Protection,Encryption in transit,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,SENSITIVE_DATA_TRANSMISSION,Secure transmission evidence,Information Security,DDF-016
+DDR-025,Data Protection,Data retention and disposal,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,ENTERPRISE_DATA_PROCESSING,Retention and disposal documentation,Privacy,DDF-016
+DDR-026,Privacy,Personal information assessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,PERSONAL_DATA,Privacy assessment,Privacy,DDF-009
+DDR-027,Privacy,Data processing agreement review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,DPA_REQUIRED,Data processing agreement,Legal,DDF-009
+DDR-028,Privacy,Cross-border data transfer review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,CROSS_BORDER_DATA,Data transfer documentation,Privacy,DDF-009
+DDR-029,Vulnerability Management,Vulnerability management assessment,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,TECHNOLOGY_SERVICE,Vulnerability management documentation,Information Security,DDF-016
+DDR-030,Vulnerability Management,Penetration testing review,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,CONDITIONAL,EXPOSED_OR_MATERIAL_SYSTEM,Penetration testing summary,Information Security,DDF-016
+DDR-031,Vulnerability Management,Security patch management,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,TECHNOLOGY_SERVICE,Patch management evidence,Information Security,DDF-016
+DDR-032,Application Security,Secure software development review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,SOFTWARE_DEVELOPMENT,Secure development documentation,Information Security,DDF-016
+DDR-033,Application Security,Software dependency review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,SOFTWARE_SUPPLY_CHAIN,Dependency inventory or SBOM,Information Security,DDF-016
+DDR-034,Cloud Security,Cloud security architecture review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,CLOUD_SERVICE,Cloud architecture documentation,Information Security,DDF-016
+DDR-035,Cloud Security,Shared responsibility assessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,CLOUD_SERVICE,Shared responsibility matrix,Information Security,DDF-016
+DDR-036,Incident Management,Incident response assessment,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,TECHNOLOGY_OR_DATA,Incident response plan,Information Security,DDF-016
+DDR-037,Incident Management,Incident notification requirements,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,INCIDENT_NOTIFICATION_REQUIRED,Contractual notification provisions,Legal,DDF-006
+DDR-038,Incident Management,Incident response testing,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,CONDITIONAL,MATERIAL_SERVICE_RISK,Incident response exercise results,Information Security,DDF-016
+DDR-039,Business Continuity,Business continuity assessment,ENHANCED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,OPERATIONAL_DEPENDENCY,Business continuity plan,Business Continuity Management,DDF-016
+DDR-040,Business Continuity,Disaster recovery assessment,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,TECHNOLOGY_DEPENDENCY,Disaster recovery plan,Business Continuity Management,DDF-016
+DDR-041,Business Continuity,Recovery testing evidence,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,CONDITIONAL,RECOVERY_TEST_REQUIRED,Recovery test results,Business Continuity Management,DDF-016
+DDR-042,Business Continuity,Recovery objectives assessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,OPERATIONAL_DEPENDENCY,RTO and RPO documentation,Business Continuity Management,DDF-016
+DDR-043,Financial Risk,Financial viability assessment,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,CONDITIONAL,MATERIAL_FINANCIAL_DEPENDENCY,Financial viability evidence,Finance,DDF-016
+DDR-044,Fourth Party,Subcontractor dependency assessment,ENHANCED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,FOURTH_PARTY_DEPENDENCY,Subcontractor inventory,TPRM Operations,DDF-016
+DDR-045,Fourth Party,Subservice assurance review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,MATERIAL_SUBSERVICE,Subservice assurance evidence,Information Security,DDF-015
+DDR-046,Concentration Risk,Vendor concentration assessment,ENHANCED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONCENTRATION_EXPOSURE,Dependency concentration analysis,Enterprise Risk Management,DDF-016
+DDR-047,Concentration Risk,Vendor substitutability assessment,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,CONDITIONAL,OPERATIONAL_DEPENDENCY,Alternative supplier assessment,Business Owner,DDF-016
+DDR-048,Regulatory Compliance,Regulatory applicability review,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Regulatory applicability determination,Regulatory Compliance,DDF-009
+DDR-049,Regulatory Compliance,Regulatory evidence assessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,MATERIAL_REGULATORY_EXPOSURE,Applicable compliance evidence,Regulatory Compliance,DDF-009
+DDR-050,Contractual Risk,Contractual security assessment,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONTRACT_REQUIRED,Contract and security schedule,Legal,DDF-020
+DDR-051,Contractual Risk,Audit rights assessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,AUDIT_RIGHTS_REQUIRED,Contractual audit rights provisions,Legal,DDF-020
+DDR-052,Contractual Risk,Exit and transition requirements,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,OPERATIONAL_DEPENDENCY,Exit and transition provisions,Legal,DDF-022
+DDR-053,Artificial Intelligence,AI applicability screening,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,AI applicability determination,TPRM Operations,DDF-012
+DDR-054,Artificial Intelligence,AI governance assessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,AI_PROCESSING,AI governance documentation,AI Governance Committee,DDF-016
+DDR-055,Artificial Intelligence,AI data usage assessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,AI_DATA_PROCESSING,AI data processing documentation,Privacy,DDF-016
+DDR-056,Artificial Intelligence,AI human oversight assessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,AI_MATERIAL_DECISIONS,Human oversight documentation,AI Governance Committee,DDF-016
+DDR-057,Reputational Risk,Adverse event screening,REQUIRED_IF_APPLICABLE,REQUIRED_IF_APPLICABLE,CONDITIONAL,CONDITIONAL,MATERIAL_REPUTATIONAL_EXPOSURE,Adverse event assessment,Enterprise Risk Management,DDF-016
+DDR-058,Evidence,Supporting evidence validation,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Evidence validation record,TPRM Operations,DDF-015
+DDR-059,Evidence,Control applicability review,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Documented applicability determinations,TPRM Operations,DDF-016
+DDR-060,Control Assessment,Control effectiveness evaluation,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Control assessment record,Information Security,DDF-016
+DDR-061,Risk Assessment,Residual risk evaluation,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Residual risk assessment,TPRM Operations,DDF-018
+DDR-062,Risk Treatment,Findings documentation,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONTROL_DEFICIENCY,Formal findings record,TPRM Operations,DDF-017
+DDR-063,Risk Treatment,Remediation action plan,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,REMEDIATION_REQUIRED,Remediation action register,Business Owner,DDF-020
+DDR-064,Risk Treatment,Risk acceptance review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,RISK_ACCEPTANCE_REQUESTED,Authorized risk acceptance record,Delegated Risk Authority,DDF-020
+DDR-065,Risk Treatment,Policy exception review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,EXCEPTION_REQUESTED,Authorized exception record,Delegated Exception Authority,DDF-020
+DDR-066,Quality Assurance,Independent secondary assessment review,REQUIRED,REQUIRED,SAMPLED_20_PERCENT,SAMPLED_10_PERCENT,ALL,Secondary review record,Independent Reviewer,DDF-019
+DDR-067,Quality Assurance,Mandatory enhanced review,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,MANDATORY_REVIEW_TRIGGER,Independent review record,Independent Reviewer,DDF-019
+DDR-068,Governance,MCG-001 accountable owner,GATE,GATE,GATE,GATE,ALL,Business ownership verification,TPRM Operations,DDF-006
+DDR-069,Governance,MCG-002 required risk assessment,GATE,GATE,GATE,GATE,ALL,Assessment completeness verification,TPRM Operations,DDF-006
+DDR-070,Governance,MCG-003 authorized sensitive information access,GATE,GATE,GATE,GATE,ALL,Access authorization determination,Information Security,DDF-006
+DDR-071,Governance,MCG-004 required privileged access MFA,GATE,GATE,GATE,GATE,ALL,MFA gate determination,Information Security,DDF-006
+DDR-072,Governance,MCG-005 restricted information protection,GATE,GATE,GATE,GATE,ALL,Data protection determination,Information Security,DDF-006
+DDR-073,Governance,MCG-006 incident notification obligations,GATE,GATE,GATE,GATE,ALL,Notification obligation determination,Legal,DDF-006
+DDR-074,Governance,MCG-007 material regulatory noncompliance,GATE,GATE,GATE,GATE,ALL,Regulatory compliance determination,Regulatory Compliance,DDF-006
+DDR-075,Governance,MCG-008 unresolved critical findings,GATE,GATE,GATE,GATE,ALL,Critical findings determination,TPRM Operations,DDF-006
+DDR-076,Governance,MCG-009 critical service resilience,GATE,GATE,GATE,GATE,ALL,Resilience capability determination,Business Continuity Management,DDF-006
+DDR-077,Governance,MCG-010 authorized risk treatment decision,GATE,GATE,GATE,GATE,ALL,Risk decision verification,Delegated Risk Authority,DDF-006
+DDR-078,Governance,MCG-011 authorized policy exceptions,GATE,GATE,GATE,GATE,ALL,Exception authorization determination,Delegated Exception Authority,DDF-006
+DDR-079,Governance,MCG-012 contractual approval,GATE,GATE,GATE,GATE,ALL,Contract approval determination,Legal,DDF-006
+DDR-080,Governance,Assessment finalization review,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Assessment completion record,Authorized Assessment Reviewer,DDF-021
+DDR-081,Lifecycle,Continuous monitoring frequency,MONTHLY,QUARTERLY,SEMIANNUAL,ANNUAL,ALL,Monitoring schedule,TPRM Operations,DDF-022
+DDR-082,Lifecycle,Periodic reassessment interval,12_MONTHS,12_MONTHS,24_MONTHS,36_MONTHS,ALL,Reassessment schedule,TPRM Operations,DDF-022
+DDR-083,Lifecycle,Event driven reassessment,CONDITIONAL,CONDITIONAL,CONDITIONAL,CONDITIONAL,MATERIAL_CHANGE,Reassessment trigger record,TPRM Operations,DDF-022
+DDR-084,Governance,Separate vendor activation authorization,REQUIRED,REQUIRED,REQUIRED,REQUIRED,ALL,Authorized activation decision,Authorized Activation Approver,DDF-007
