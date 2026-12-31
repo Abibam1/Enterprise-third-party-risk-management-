@@ -65,3 +65,45 @@ jobs:
           path: 03-risk-methodology-and-classification/pilot-results/
           if-no-files-found: error
           retention-days: 30
+
+
+  risk-treatment-validation:
+    name: Python Risk Treatment Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: 04-due-diligence-and-risk-treatment
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install testing dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+
+      - name: Validate Python syntax
+        run: |
+          python -m py_compile risk_treatment.py
+          python -m py_compile test_risk_treatment.py
+
+      - name: Execute automated risk treatment tests
+        run: |
+          python -m pytest test_risk_treatment.py -v --tb=short --junitxml=risk-treatment-test-results.xml
+
+      - name: Upload risk treatment testing evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: enterprise-tprm-risk-treatment-test-results
+          path: 04-due-diligence-and-risk-treatment/risk-treatment-test-results.xml
+          if-no-files-found: error
+          retention-days: 30
