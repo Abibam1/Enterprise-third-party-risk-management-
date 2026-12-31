@@ -619,6 +619,93 @@ This phase will establish detailed third-party security assessment processes and
 - Vendor assessment case studies.
 - Risk acceptance and exception workflow validation.
 
+
+## Phase 4 — Due Diligence and Risk Treatment
+
+**Status: Completed — Validated Prototype**
+
+**Completion Date:** December 31, 2026
+
+### Key Deliverables
+
+- Enterprise vendor due diligence framework.
+- Risk-based due diligence requirements matrix.
+- Vendor security assessment questionnaire.
+- SOC 1 and SOC 2 report review procedure and workbook.
+- Enterprise evidence validation standard.
+- Synthetic vendor evidence register.
+- Risk treatment methodology.
+- Findings management procedure.
+- Vendor findings register.
+- Remediation action register.
+- Risk acceptance register.
+- Policy exception register.
+- Risk escalation matrix.
+- Python risk treatment engine.
+- Automated regression testing suite.
+- Enterprise validation and closure report.
+
+### Engineering Achievements
+
+- Translated selected governance requirements into
+  executable Python business rules.
+- Implemented cross-register integrity validation.
+- Automated remediation and escalation deadline calculations.
+- Implemented finding lifecycle validation.
+- Implemented risk acceptance eligibility screening.
+- Implemented policy exception governance safeguards.
+- Implemented finding closure prerequisite validation.
+- Integrated Phase 4 into GitHub Actions.
+- Resolved a CI execution defect through root cause
+  analysis, corrective action and successful retesting.
+- Generated downloadable JUnit XML testing evidence.
+
+### Verified Testing Results
+
+| Metric | Result |
+|---|---:|
+| Phase 4 planned deliverables completed | 17/17 |
+| Phase 4 automated tests passed | 54 |
+| Phase 4 automated tests failed | 0 |
+| Phase 4 test pass rate | 100% |
+| Phase 4 Pytest execution time | 0.42 seconds |
+| Phase 3 previously verified tests | 51 |
+| Combined testing milestone count | 105 |
+| Successful CI validation jobs | 2/2 |
+| Generated CI artifacts | 2 |
+
+### Technical Evidence
+
+- [Phase 4 Deliverables](04-due-diligence-and-risk-treatment/)
+- [Python Risk Treatment Engine](04-due-diligence-and-risk-treatment/risk_treatment.py)
+- [Automated Regression Tests](04-due-diligence-and-risk-treatment/test_risk_treatment.py)
+- [Phase 4 Validation Report](04-due-diligence-and-risk-treatment/phase-4-validation-report.md)
+- [Successful GitHub Actions Execution](https://github.com/Abibam1/Enterprise-third-party-risk-management-/actions/runs/53039973132)
+
+### Governance and Implementation Boundaries
+
+The risk treatment engine provides automated governance
+validation and decision support.
+
+It does not independently authorize risk acceptance,
+policy exceptions, finding closure or vendor activation.
+
+The project uses synthetic enterprise data and represents
+a validated portfolio prototype rather than a production
+GRC platform.
+
+A 100% test pass rate does not establish comprehensive
+code coverage or control operating effectiveness.
+
+Outstanding limitations, dataset reconciliation and
+evidence preservation requirements are documented in
+the Phase 4 validation report.
+
+### Next Phase
+
+Phase 5 — Vendor Lifecycle Management
+
+
 ---
 
 ### Phase 5 - Third-Party Lifecycle Management
